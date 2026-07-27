@@ -1,8 +1,136 @@
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4 text-dark">Course Details</h2>
+
+    <div class="alert alert-primary" *ngFor="let course of courses; let i = index"
+        [ngClass]="{
+            'alert-primary': i == 0,
+            'alert-success': i == 1,
+            'alert-warning': i == 2,
+            'alert-danger': i == 3,
+            'alert-info': i == 4
+        }">
+
+        <h5>{{course.name}}</h5>
+
+        <p class="mb-1"><strong>Trainer :</strong> {{course.trainer}}</p>
+
+        <p class="mb-1"><strong>Duration :</strong> {{course.duration}}</p>
+
+        <p class="mb-0"><strong>Level :</strong> {{course.level}}</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+<div class="container mt-4">
+
+  <h2 class="text-center text-dark mb-4">Employee Details</h2>
+
+  <div class="card shadow-sm mb-3" *ngFor="let emp of employees">
+
+    <div class="card-header bg-success text-white">
+      Employee ID : {{ emp.empId }}
+    </div>
+
+    <div class="card-body">
+      <h5>{{ emp.name }}</h5>
+      <p><strong>Department :</strong> {{ emp.department }}</p>
+      <p><strong>Salary :</strong> ₹{{ emp.salary }}</p>
+      <p><strong>City :</strong> {{ emp.city }}</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+<div class="container mt-5">
+
+    <h2 class="text-center text-dark mb-4">Book Collection</h2>
+
+    <ul class="list-group">
+
+        <li class="list-group-item border-primary mb-3" *ngFor="let book of books">
+
+            <h5 class="text-success">{{book.title}}</h5>
+
+            <p class="mb-1">
+                <strong class="text-primary">Author :</strong> {{book.author}}
+            </p>
+
+            <p class="mb-1">
+                <strong class="text-primary">Category :</strong> {{book.category}}
+            </p>
+
+            <p class="mb-0">
+                <strong class="text-primary">Price :</strong> ₹{{book.price}}
+            </p>
+
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+
+
+
+
+<div class="container mt-5">
+
+    <h2 class="text-center text-dark mb-4">Product Details</h2>
+
+    <div
+        class="d-flex justify-content-between align-items-center border rounded shadow-sm p-3 mb-3 bg-white"
+        *ngFor="let product of products">
+
+        <div>
+            <h5 class="mb-1">{{product.name}}</h5>
+            <p class="mb-1 text-muted">
+                Brand : {{product.brand}}
+            </p>
+            <small class="fw-bold text-success">
+                {{product.price}}
+            </small>
+        </div>
+
+        <span
+            class="badge"
+            [ngClass]="{
+                'bg-success': product.status === 'In Stock',
+                'bg-warning text-dark': product.status === 'Limited',
+                'bg-danger': product.status === 'Out of Stock'
+            }">
+            {{product.status}}
+        </span>
+
+    </div>
+
+</div>
+
+
+
+
+
+
 <div class="container mt-4">
 
     <h2 class="text-center mb-4">{{title}}</h2>
 
-    <h4 class="text-primary">Programming Languages</h4>
+    <h4 class="text-primary">Programming Language</h4>
     <ul class="list-group mb-4">
         <li class="list-group-item" *ngFor="let lang of languages">
             {{lang}}
@@ -47,16 +175,7 @@
 
 </div>
 
-
-
-
-
-
-
-
-
-
-
+<hr>
 
 
 
